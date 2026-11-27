@@ -62,3 +62,18 @@ def parse_settings(lines: list[str]) -> dict:
                     settings[key] = value
 
     return settings
+
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    result = []
+
+    for row in rows:
+        # Ищем дополнительную информацию по ключу
+        additional = extra.get(row.get(key), {})
+
+        # Дополнительные поля объединяем с основной записью
+        # Основная запись имеет приоритет
+        merged = {**additional, **row}
+        result.append(merged)
+
+    return result
