@@ -1,18 +1,21 @@
-
+import re
 import json
 
 
 def csv_to_records(text: str) -> list[dict]:
-    lines = text.strip().splitlines()
-
-    if not lines:
+    if not text.strip():
         return []
 
-    headers = lines[0].split(",")
+    lines = text.strip().splitlines()
+    headers = [header.strip() for header in lines[0].split(",")]
+
     records = []
 
     for line in lines[1:]:
-        values = line.split(",")
+        if not line.strip():
+            continue
+
+        values = [value.strip() for value in line.split(",")]
         record = dict(zip(headers, values))
         records.append(record)
 
@@ -20,46 +23,46 @@ def csv_to_records(text: str) -> list[dict]:
 
 
 def parse_settings(lines: list[str]) -> dict:
+    import re
+
     settings = {}
     current_list_key = None
 
     for line in lines:
-        # Убираем комментарии и пробелы по краям
         line = line.split("#", 1)[0].strip()
 
-        # Пропускаем пустые строки
         if not line:
             continue
 
-        # Элемент списка
         if line.startswith("- ") and current_list_key is not None:
             value = line[2:].strip()
             settings[current_list_key].append(value)
             continue
 
-        # Обычная пара ключ: значение
-        if ":" in line:
-            key, value = line.split(":", 1)
-            key = key.strip()
-            value = value.strip()
+        if ":" not in line:
+            continue
 
-            if not value:
-                # Ключ открывает список
-                settings[key] = []
-                current_list_key = key
-            else:
-                current_list_key = None
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
 
-                if value.isdigit():
-                    settings[key] = int(value)
-                elif value.replace(".", "", 1).isdigit() and "." in value:
-                    settings[key] = float(value)
-                elif value.lower() in ("true", "yes"):
-                    settings[key] = True
-                elif value.lower() in ("false", "no"):
-                    settings[key] = False
-                else:
-                    settings[key] = value
+        if not value:
+            settings[key] = []
+            current_list_key = key
+            continue
+
+        current_list_key = None
+
+        if value.lower() in ("true", "yes"):
+            settings[key] = True
+        elif value.lower() in ("false", "no"):
+            settings[key] = False
+        elif re.fullmatch(r"[+-]?\d+", value):
+            settings[key] = int(value)
+        elif re.fullmatch(r"[+-]?(?:\d+\.\d*|\.\d+)", value):
+            settings[key] = float(value)
+        else:
+            settings[key] = value
 
     return settings
 
