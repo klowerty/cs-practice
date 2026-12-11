@@ -42,3 +42,12 @@ changed_hours[1::2] = -1
 print(changed_hours, hours)
 # без .copy() - это была бы ссылка на тот же объект:
 # changed_hours = hours обе переменные указывают на один список в памяти
+
+changed_matrix = matrix.copy()
+changed_matrix[1] = 0
+changed_matrix[:,-1] = -1
+changed_matrix[:,-2] = 0
+changed_matrix[1:4, 1:4] = 100
+print(changed_matrix)
+print(matrix)
+
