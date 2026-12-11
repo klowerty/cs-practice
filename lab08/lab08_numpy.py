@@ -33,3 +33,12 @@ print(matrix[:3], matrix[:3].shape)
 print(matrix[-2:], matrix[-2:].shape)
 print(matrix[:, :2], matrix[:, :2].shape)
 print(matrix[1:4, 2:5], matrix[1:4, 2:5].shape)
+
+
+changed_hours = hours.copy()
+
+changed_hours[2:5] = 99
+changed_hours[1::2] = -1
+print(changed_hours, hours)
+# без .copy() - это была бы ссылка на тот же объект:
+# changed_hours = hours обе переменные указывают на один список в памяти
