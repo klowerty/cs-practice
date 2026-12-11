@@ -1,6 +1,6 @@
 import numpy as np
 from numpy import dtypes
-from numpy.ma.core import shape, ndim, size
+from numpy.ma.core import shape, ndim, size, transpose
 from numpy.matlib import identity
 
 hours = np.arange(0, 22, 3)
@@ -51,3 +51,12 @@ changed_matrix[1:4, 1:4] = 100
 print(changed_matrix)
 print(matrix)
 
+numbers = np.arange(12)
+table = numbers.reshape(3,4)
+transposed = table.T
+print(numbers.shape)
+print(table.shape)
+print(transposed.shape)
+# reshape(3, 4) работает, потому что 3 * 4 = 12 - столько же элементов,
+# сколько в numbers (np.arange(12)). reshape(5, 3) вызовет ошибку,
+# потому что 5 * 3 = 15 ≠ 12: reshape не может создать 15 ячеек из 12 элементов.
