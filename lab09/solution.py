@@ -15,5 +15,10 @@ def change_vector(values):
 
 def cap_above(values, limit):
     mask = values > limit
-    values[mask] = limit
-    return values.tolist()
+    matrix = values.copy()
+    matrix[mask] = limit
+    return matrix.tolist()
+
+
+def celsius_to_fahrenheit(values):
+    return (values * 9 / 5 + 32).tolist()
