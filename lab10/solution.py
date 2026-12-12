@@ -26,3 +26,10 @@ def replace_rectangle(
     array = np.array(matrix).copy()
     array[row_start:row_stop, column_start:column_stop] = value
     return array.tolist()
+
+
+def matrix_vector_product(
+    matrix: list[list[float]],
+    vector: list[float]
+) -> list[float]:
+    return (np.array(matrix) @ np.array(vector)).tolist()
