@@ -66,3 +66,28 @@ ax.set_ylabel("Баллы")
 
 plt.savefig(charts / "04_study_score.png")
 plt.close()
+
+days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+visitors = [42, 55, 61, 58, 76, 33, 18]
+
+courses = ["Python", "Английский", "Дизайн", "Робототехника"]
+students = [34, 21, 17, 28]
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o")
+axes[0].set_title("Посещения библиотеки")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True)
+
+bars = axes[1].bar(courses, students)
+axes[1].bar_label(bars)
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+
+fig.suptitle("Данные студенческого кампуса")
+fig.tight_layout()
+plt.savefig(charts / "05_two_panels.png")
+plt.close()
