@@ -31,3 +31,23 @@ ax.set_ylim(0, 40)
 plt.savefig(charts / "02_courses.png")
 plt.show()
 plt.close()
+
+
+travel_minutes = np.array([
+    8, 10, 12, 12, 14, 15, 15, 16, 17, 18,
+    18, 19, 20, 20, 21, 22, 23, 24, 25, 26,
+    28, 30, 32, 35, 37, 40, 42, 45, 48, 52,
+])
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+ax.hist(travel_minutes, bins=6)
+
+ax.set_title("Время на дорогу до университета")
+ax.set_xlabel("Время, мин")
+ax.set_ylabel("Число студентов")
+
+ax.grid(axis="y")
+
+plt.savefig(charts / "03_travel_time.png")
+plt.close()
